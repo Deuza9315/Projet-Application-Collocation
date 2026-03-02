@@ -1,0 +1,14 @@
+{
+  "name": "colocapp",
+  "version": "1.0.0",
+  "description": "ColocApp - Gestion de colocation",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'No build needed'"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  }
+}

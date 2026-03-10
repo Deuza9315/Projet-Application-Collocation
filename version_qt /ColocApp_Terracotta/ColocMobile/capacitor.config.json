@@ -1,0 +1,8 @@
+{
+  "appId": "com.coloc.app",
+  "appName": "ColocApp",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ColocApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:#1F1F1F;overflow-x:hidden}
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+</style>
+</head>
+<body>
+
+<div id="page-login" class="page">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box}.aw{font-family:'Nunito',sans-serif;min-height:100vh;background:linear-gradient(135deg,#191919,#1F1F1F,#2A2A2A);display:flex;align-items:center;justify-content:center;padding:20px}.ac{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:28px;padding:40px 36px;width:100%;max-width:420px;box-shadow:0 25px 60px rgba(0,0,0,0.5)}.al{text-align:center;margin-bottom:28px}.ali{width:68px;height:68px;background:linear-gradient(135deg,#E07A5F,#C4614A);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:30px;box-shadow:0 8px 24px rgba(224,122,95,0.4);transform:rotate(-5deg)}.an{font-size:26px;font-weight:900;color:#fff}.an span{color:#E07A5F}.as{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;margin-top:3px}.tabs{display:flex;background:rgba(255,255,255,0.05);border-radius:14px;padding:4px;margin-bottom:28px;gap:4px}.tb{flex:1;padding:10px;border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.3s;background:transparent;color:rgba(255,255,255,0.4)}.tb.active{background:linear-gradient(135deg,#E07A5F,#C4614A);color:#fff;box-shadow:0 4px 12px rgba(224,122,95,0.35)}.panel{display:none}.panel.active{display:block}.fg{margin-bottom:16px}.fr{display:flex;gap:12px}.fr .fg{flex:1}.fl{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:7px}.iw{position:relative}.ii{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}.fi{width:100%;padding:13px 14px 13px 42px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:13px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:600;transition:all 0.3s;outline:none}.fi.ni{padding-left:14px}.fi::placeholder{color:rgba(255,255,255,0.2);font-weight:400}.fi:focus{border-color:#E07A5F;background:rgba(224,122,95,0.07);box-shadow:0 0 0 3px rgba(224,122,95,0.1)}.alert{border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;margin-bottom:14px;display:none}.ae{background:rgba(224,122,95,0.15);border:1px solid rgba(224,122,95,0.3);color:#E07A5F}.btn{width:100%;padding:15px;background:linear-gradient(135deg,#E07A5F,#C4614A);border:none;border-radius:13px;color:#fff;font-size:15px;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(224,122,95,0.3);margin-top:8px}.btn:disabled{opacity:0.6;cursor:not-allowed}.fs{background:rgba(123,160,196,0.08);border:1px solid rgba(123,160,196,0.2);border-radius:13px;padding:14px 16px;margin-top:8px}.ft{font-size:12px;font-weight:800;color:#7BA0C4;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}.frow{display:flex;gap:8px}.finput{flex:1;padding:11px 14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:700;letter-spacing:2px;outline:none}.fbtn{padding:11px 16px;background:#7BA0C4;border:none;border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer}.sc{display:none;text-align:center;padding:20px 0}.si{font-size:56px;margin-bottom:16px}.st{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px}.ss{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:24px}.mb{background:rgba(224,122,95,0.1);border:2px solid rgba(224,122,95,0.3);border-radius:16px;padding:16px;margin-bottom:20px}.ml{font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.mn{font-size:32px;font-weight:900;color:#E07A5F;letter-spacing:4px;margin-top:4px}.mw{font-size:12px;color:rgba(255,255,255,0.35);margin-top:6px}</style>
+<div class='aw'><div class='ac' id='mc'><div class='al'><div class='ali'>🏠</div><div class='an'>Coloc<span>App</span></div><div class='as'>Votre vie en colocation</div></div><div class='tabs'><button class='tb active' id='tl'>🔑 Se connecter</button><button class='tb' id='tr'>✨ Créer un compte</button></div><div class='panel active' id='pl'><div class='alert ae' id='le'></div><div class='fg'><label class='fl'>Email ou N° Membre</label><div class='iw'><span class='ii'>📧</span><input class='fi' id='lid' type='text' placeholder='email@exemple.com ou #A3F9'/></div></div><div class='fg'><label class='fl'>Mot de passe</label><div class='iw'><span class='ii'>🔒</span><input class='fi' id='lp' type='password' placeholder='••••••••'/></div></div><button class='btn' id='bl'>Se connecter</button></div><div class='panel' id='pr'><div class='alert ae' id='re'></div><div class='fr'><div class='fg'><label class='fl'>Prénom</label><div class='iw'><span class='ii'>👤</span><input class='fi' id='rpr' type='text' placeholder='Prénom'/></div></div><div class='fg'><label class='fl'>Nom</label><div class='iw'><span class='ii'>👤</span><input class='fi' id='rno' type='text' placeholder='Nom'/></div></div></div><div class='fg'><label class='fl'>Email</label><div class='iw'><span class='ii'>📧</span><input class='fi' id='rem' type='email' placeholder='email@exemple.com'/></div></div><div class='fg'><label class='fl'>Téléphone</label><div class='iw'><span class='ii'>📱</span><input class='fi' id='rtel' type='tel' placeholder='+33 6 00 00 00 00'/></div></div><div class='fg'><label class='fl'>Mot de passe</label><div class='iw'><span class='ii'>🔒</span><input class='fi' id='rp' type='password' placeholder='Min. 6 caractères'/></div></div><div class='fg'><label class='fl'>Confirmer</label><div class='iw'><span class='ii'>🔒</span><input class='fi' id='rp2' type='password' placeholder='Répéter'/></div></div><div class='fs'><div class='ft'>🏘️ Rejoindre un foyer (optionnel)</div><div class='frow'><input class='finput' id='rf' type='text' placeholder='#XXXX' maxlength='5'/><button class='fbtn' id='bvf'>Vérifier</button></div><div id='fst' style='margin-top:8px;font-size:12px;font-weight:700;'></div></div><button class='btn' id='br' style='margin-top:16px;'>Créer mon compte</button></div><div class='sc' id='suc'><div class='si'>🎉</div><div class='st'>Compte créé !</div><div class='ss'>Bienvenue dans ColocApp</div><div class='mb'><div class='ml'>Votre N° Membre</div><div class='mn' id='nm'>----</div><div class='mw'>⚠️ Notez ce numéro, il sert à vous connecter !</div></div><button class='btn' id='bgd'>Accéder à l'app 🚀</button></div></div></div>
+</div>
+
+<div id="page-dashboard" class="page">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box}.dw{font-family:'Nunito',sans-serif;min-height:100vh;background:linear-gradient(135deg,#191919,#1F1F1F);padding-bottom:80px}.dh{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.07);padding:20px;display:flex;align-items:center;justify-content:space-between}.hn{font-size:22px;font-weight:900;color:#fff}.hg{font-size:13px;color:rgba(255,255,255,0.4);font-weight:600}.hr{display:flex;align-items:center;gap:10px}.av{width:44px;height:44px;background:linear-gradient(135deg,#E07A5F,#C4614A);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(224,122,95,0.3)}.lb{padding:8px 14px;background:rgba(224,122,95,0.15);border:1px solid rgba(224,122,95,0.3);border-radius:10px;color:#E07A5F;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer}.dc{padding:20px}.stt{font-size:12px;font-weight:800;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;margin-top:8px}.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}.card{border-radius:20px;padding:18px;cursor:pointer;transition:transform 0.2s;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}.card:active{transform:scale(0.97)}.ct{background:linear-gradient(135deg,#1C2420,#1F1F1F);border:1px solid rgba(129,178,154,0.2)}.cf{background:linear-gradient(135deg,#261E1E,#1F1F1F);border:1px solid rgba(224,122,95,0.2)}.ca{background:linear-gradient(135deg,#1E2126,#1F1F1F);border:1px solid rgba(123,160,196,0.2)}.cr{background:linear-gradient(135deg,#26221E,#1F1F1F);border:1px solid rgba(230,176,85,0.2)}.cib{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}.ct .cib{background:rgba(129,178,154,0.15)}.cf .cib{background:rgba(224,122,95,0.15)}.ca .cib{background:rgba(123,160,196,0.15)}.cr .cib{background:rgba(230,176,85,0.15)}.ctop{display:flex;align-items:flex-start;justify-content:space-between}.cti{font-size:12px;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:1px;margin-top:4px}.cv{font-size:28px;font-weight:900;margin-bottom:6px}.ct .cv{color:#81B29A}.cf .cv{color:#E07A5F}.ca .cv{color:#7BA0C4}.cr .cv{color:#E6B055}.csub{font-size:12px;color:rgba(255,255,255,0.35);font-weight:600}.cpb{height:5px;border-radius:3px;margin-top:8px;overflow:hidden;background:rgba(129,178,154,0.2)}.cpf{height:100%;border-radius:3px;background:#81B29A;transition:width 1s ease}.al{display:flex;flex-direction:column;gap:10px}.ai{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px}.ai:hover{background:rgba(255,255,255,0.07)}.ad{width:10px;height:10px;border-radius:50%;flex-shrink:0}.ag{background:#81B29A}.ar{background:#E07A5F}.ab{background:#7BA0C4}.ao{background:#E6B055}.ait{font-size:14px;font-weight:700;color:#fff}.ais{font-size:12px;color:rgba(255,255,255,0.35);margin-top:2px}.bn{position:fixed;bottom:0;left:0;right:0;background:rgba(31,31,31,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.08);display:flex;padding:10px 0 14px;z-index:100}.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0}.nic{font-size:22px}.nil{font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.5px}.ni.active .nil{color:#E07A5F}</style>
+<div class='dw'><div class='dh'><div><div class='hg'>Bonjour 👋</div><div class='hn' id='un'>...</div></div><div class='hr'><button class='lb' id='blg'>Déconnexion</button><div class='av' id='uav' title='Mon profil'>?</div></div></div><div class='dc'><div class='stt'>Vue d'ensemble</div><div class='cg'><div class='card ct' id='cct'><div class='ctop'><div class='cib'>✅</div><div class='cti'>Tâches</div></div><div><div class='cv' id='tv'>--</div><div class='csub'>complétées</div><div class='cpb'><div class='cpf' id='tb' style='width:0%'></div></div></div></div><div class='card cf' id='ccf'><div class='ctop'><div class='cib'>💰</div><div class='cti'>Finances</div></div><div><div class='cv' id='fv'>--</div><div class='csub'>cagnotte commune</div></div></div><div class='card ca' id='cca'><div class='ctop'><div class='cib'>📺</div><div class='cti'>Abonnements</div></div><div><div class='cv' id='av'>--</div><div class='csub' id='as'>actifs</div></div></div><div class='card cr' id='ccr'><div class='ctop'><div class='cib'>🍽️</div><div class='cti'>Recettes</div></div><div><div class='cv' id='rv'>--</div><div class='csub'>disponibles</div></div></div></div><div class='stt'>Activité récente</div><div class='al' id='acl'><div style='color:rgba(255,255,255,0.3);font-size:13px;text-align:center;padding:20px'>Chargement...</div></div></div><div class='bn'><div class='ni active' id='n0'><div class='nic'>🏠</div><div class='nil'>Accueil</div></div><div class='ni' id='n1'><div class='nic'>✅</div><div class='nil'>Tâches</div></div><div class='ni' id='n2'><div class='nic'>💰</div><div class='nil'>Finances</div></div><div class='ni' id='n3'><div class='nic'>📺</div><div class='nil'>Abos</div></div><div class='ni' id='n4'><div class='nic'>🍽️</div><div class='nil'>Recettes</div></div></div></div>
+</div>
+
+<div id="page-taches" class="page">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box}.pw{font-family:'Nunito',sans-serif;min-height:100vh;background:linear-gradient(135deg,#191919,#1F1F1F);padding-bottom:80px}.ph{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.07);padding:20px;display:flex;align-items:center;gap:14px}.back{width:38px;height:38px;background:rgba(255,255,255,0.08);border:none;border-radius:10px;color:#fff;font-size:18px;cursor:pointer}.pt{font-size:20px;font-weight:900;color:#fff}.pc{padding:20px}.pw-bar{margin-bottom:20px;background:rgba(255,255,255,0.04);border-radius:14px;padding:16px}.pb-label{font-size:13px;font-weight:700;color:rgba(255,255,255,0.5);margin-bottom:8px}.pb-bar{height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden}.pb-fill{height:100%;background:linear-gradient(90deg,#81B29A,#6A9680);border-radius:4px;transition:width 0.5s}.pb-val{font-size:22px;font-weight:900;color:#81B29A;margin-top:6px}.filters{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}.fbtn{padding:8px 16px;border:none;border-radius:20px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)}.fbtn.active{background:rgba(129,178,154,0.2);color:#81B29A;border:1px solid rgba(129,178,154,0.3)}.add-box{background:rgba(129,178,154,0.07);border:1px solid rgba(129,178,154,0.2);border-radius:16px;padding:16px;margin-bottom:20px}.add-box-title{font-size:13px;font-weight:800;color:#81B29A;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}.inp{width:100%;padding:11px 14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:600;outline:none;margin-bottom:10px}.inp::placeholder{color:rgba(255,255,255,0.2)}.inp:focus{border-color:#81B29A}.irow{display:flex;gap:8px}.irow .inp{margin-bottom:0}.abtn{padding:11px 18px;background:linear-gradient(135deg,#81B29A,#6A9680);border:none;border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}.tlist{display:flex;flex-direction:column;gap:10px}.titem{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px}.titem.done{opacity:0.5}.tchk{width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,0.2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;transition:all 0.2s}.tchk.done{background:#81B29A;border-color:#81B29A}.tinfo{flex:1}.ttitle{font-size:14px;font-weight:700;color:#fff}.titem.done .ttitle{text-decoration:line-through;color:rgba(255,255,255,0.4)}.tmeta{font-size:11px;color:rgba(255,255,255,0.35);margin-top:3px;font-weight:600}.tbadge{padding:3px 8px;border-radius:6px;font-size:10px;font-weight:800;text-transform:uppercase;flex-shrink:0}.b-todo{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.4)}.b-inprogress{background:rgba(230,176,85,0.2);color:#E6B055}.b-done{background:rgba(129,178,154,0.2);color:#81B29A}.ck-done{background:#81B29A!important;border-color:#81B29A!important}.ck-ip{background:#E6B055!important;border-color:#E6B055!important;color:#fff!important}.tdel{width:30px;height:30px;background:rgba(224,122,95,0.1);border:none;border-radius:8px;color:#E07A5F;cursor:pointer;font-size:14px;flex-shrink:0}.empty{text-align:center;padding:40px;color:rgba(255,255,255,0.3);font-size:14px}.bn{position:fixed;bottom:0;left:0;right:0;background:rgba(31,31,31,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.08);display:flex;padding:10px 0 14px;z-index:100}.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0}.nic{font-size:22px}.nil{font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.5px}.ni.active .nil{color:#81B29A}</style>
+<div class='pw'><div class='ph'><button class='back' id='bk'>←</button><div class='pt'>✅ Tâches</div></div><div class='pc'><div class='pw-bar'><div class='pb-label'>Progression du foyer</div><div class='pb-bar'><div class='pb-fill' id='pf' style='width:0%'></div></div><div class='pb-val' id='pv'>0/0</div></div><div class='filters'><button class='fbtn active' data-f='all'>Toutes</button><button class='fbtn' data-f='todo'>À faire</button><button class='fbtn' data-f='inprogress'>En cours</button><button class='fbtn' data-f='done'>Terminées</button></div><div class='add-box'><div class='add-box-title'>➕ Nouvelle tâche</div><input class='inp' id='nt' placeholder='Titre de la tâche...'/><div class='irow'><input class='inp' id='na' placeholder='Assigné à...' style='flex:1'/><input class='inp' id='nd' type='date' style='flex:1'/><button class='abtn' id='badd'>Ajouter</button></div></div><div class='tlist' id='tl'><div class='empty'>Chargement...</div></div></div><div class='bn'><div class='ni' id='n0'><div class='nic'>🏠</div><div class='nil'>Accueil</div></div><div class='ni active' id='n1'><div class='nic'>✅</div><div class='nil'>Tâches</div></div><div class='ni' id='n2'><div class='nic'>💰</div><div class='nil'>Finances</div></div><div class='ni' id='n3'><div class='nic'>📺</div><div class='nil'>Abos</div></div><div class='ni' id='n4'><div class='nic'>🍽️</div><div class='nil'>Recettes</div></div></div></div>
+</div>
+
+<div id="page-finances" class="page">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box}.pw{font-family:'Nunito',sans-serif;min-height:100vh;background:linear-gradient(135deg,#191919,#1F1F1F);padding-bottom:80px}.ph{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.07);padding:20px;display:flex;align-items:center;gap:14px}.back{width:38px;height:38px;background:rgba(255,255,255,0.08);border:none;border-radius:10px;color:#fff;font-size:18px;cursor:pointer}.pt{font-size:20px;font-weight:900;color:#fff}.pc{padding:20px}.cag{background:linear-gradient(135deg,#1C2420,#1F1F1F);border:1px solid rgba(129,178,154,0.25);border-radius:20px;padding:24px;margin-bottom:14px}.cag-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.cag-label{font-size:11px;font-weight:800;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:2px}.cag-val{font-size:40px;font-weight:900;color:#81B29A;margin-top:4px}.cag-eb{padding:8px 12px;background:rgba(129,178,154,0.15);border:1px solid rgba(129,178,154,0.2);border-radius:10px;color:#81B29A;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer}.cag-row{display:none;gap:8px;margin-top:12px}.cag-row.open{display:flex}.cag-inp{flex:1;padding:11px 14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(129,178,154,0.3);border-radius:10px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:700;outline:none}.cag-btn{padding:11px 14px;border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.btn-add{background:#81B29A;color:#191919}.btn-sub{background:#E07A5F;color:#fff}.stats{display:flex;gap:10px;margin-bottom:20px}.sc{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:12px;text-align:center}.sv{font-size:18px;font-weight:900}.sl{font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-top:2px}.sv-r{color:#E07A5F}.sv-b{color:#7BA0C4}.sv-o{color:#E6B055}.bal{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:16px;margin-bottom:20px}.bal-title{font-size:12px;font-weight:800;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}.bal-list{display:flex;flex-direction:column;gap:8px}.bal-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(255,255,255,0.04);border-radius:10px}.bal-name{font-size:13px;font-weight:700;color:#fff}.bal-amt{font-size:15px;font-weight:900}.bp{color:#81B29A}.bn2{color:#E07A5F}.add-dep{background:rgba(224,122,95,0.07);border:1px solid rgba(224,122,95,0.18);border-radius:16px;padding:16px;margin-bottom:20px}.add-title{font-size:13px;font-weight:800;color:#E07A5F;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}.inp{width:100%;padding:11px 14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:600;outline:none;margin-bottom:10px}.inp::placeholder{color:rgba(255,255,255,0.2)}.inp:focus{border-color:#E07A5F}.irow{display:flex;gap:8px}.irow .inp{margin-bottom:0}.abtn{padding:11px 18px;background:linear-gradient(135deg,#E07A5F,#C4614A);border:none;border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}.stog{display:flex;gap:6px;margin-bottom:10px}.stb{flex:1;padding:9px;border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;background:transparent;color:rgba(255,255,255,0.4);font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s}.stb.on{border-color:#E07A5F;background:rgba(224,122,95,0.12);color:#E07A5F}.stt{font-size:12px;font-weight:800;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px}.dlist{display:flex;flex-direction:column;gap:10px}.ditem{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px}.dinfo{flex:1}.dtitle{font-size:14px;font-weight:700;color:#fff}.dmeta{font-size:11px;color:rgba(255,255,255,0.35);margin-top:3px;font-weight:600}.dsp{font-size:10px;font-weight:700;color:#E6B055;background:rgba(230,176,85,0.15);padding:2px 6px;border-radius:4px;margin-top:3px;display:inline-block}.damt{font-size:18px;font-weight:900;color:#E07A5F;white-space:nowrap}.ddel{width:30px;height:30px;background:rgba(224,122,95,0.1);border:none;border-radius:8px;color:#E07A5F;cursor:pointer;font-size:14px;flex-shrink:0}.empty{text-align:center;padding:40px;color:rgba(255,255,255,0.3);font-size:14px}.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:999;white-space:nowrap;font-family:'Nunito',sans-serif}.bn{position:fixed;bottom:0;left:0;right:0;background:rgba(31,31,31,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.08);display:flex;padding:10px 0 14px;z-index:100}.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0}.nic{font-size:22px}.nil{font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.5px}.ni.active .nil{color:#E07A5F}</style>
+<div class='toast' id='toast'></div><div class='pw'><div class='ph'><button class='back' id='bk'>←</button><div class='pt'>💰 Finances</div></div><div class='pc'><div class='cag'><div class='cag-top'><div><div class='cag-label'>Cagnotte commune</div><div class='cag-val' id='cv'>0 €</div></div><button class='cag-eb' id='btog'>✏️ Modifier</button></div><div class='cag-row' id='crow'><input class='cag-inp' id='ci' type='number' placeholder='Montant...'/><button class='cag-btn btn-add' id='cadd'>+ Ajouter</button><button class='cag-btn btn-sub' id='csub'>- Retirer</button></div></div><div class='stats'><div class='sc'><div class='sv sv-r' id='stot'>0 €</div><div class='sl'>Dépensé</div></div><div class='sc'><div class='sv sv-b' id='snb'>0</div><div class='sl'>Dépenses</div></div><div class='sc'><div class='sv sv-o' id='savg'>0 €</div><div class='sl'>Moyenne</div></div></div><div class='bal'><div class='bal-title'>⚖️ Balance colocs</div><div class='bal-list' id='blist'></div></div><div class='add-dep'><div class='add-title'>➕ Ajouter une dépense</div><input class='inp' id='dl' placeholder='Libellé (ex: Courses Lidl)'/><div class='stog'><button class='stb on' id='sp' data-t='perso'>👤 Perso</button><button class='stb' id='ss' data-t='shared'>👥 Partagée (déduit cagnotte)</button></div><div class='irow'><input class='inp' id='da' type='number' placeholder='Montant €' style='flex:1'/><input class='inp' id='dp' placeholder='Payé par' style='flex:1'/><button class='abtn' id='badd'>Ajouter</button></div></div><div class='stt'>Historique</div><div class='dlist' id='dlist'><div class='empty'>Chargement...</div></div></div><div class='bn'><div class='ni' id='n0'><div class='nic'>🏠</div><div class='nil'>Accueil</div></div><div class='ni' id='n1'><div class='nic'>✅</div><div class='nil'>Tâches</div></div><div class='ni active' id='n2'><div class='nic'>💰</div><div class='nil'>Finances</div></div><div class='ni' id='n3'><div class='nic'>📺</div><div class='nil'>Abos</div></div><div class='ni' id='n4'><div class='nic'>🍽️</div><div class='nil'>Recettes</div></div></div></div>
+</div>
+
+<div id="page-abonnements" class="page">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box}.pw{font-family:'Nunito',sans-serif;min-height:100vh;background:linear-gradient(135deg,#191919,#1F1F1F);padding-bottom:80px}.ph{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.07);padding:20px;display:flex;align-items:center;gap:14px}.back{width:38px;height:38px;background:rgba(255,255,255,0.08);border:none;border-radius:10px;color:#fff;font-size:18px;cursor:pointer}.pt{font-size:20px;font-weight:900;color:#fff}.pc{padding:20px}.tot-card{background:linear-gradient(135deg,#1E2126,#1F1F1F);border:1px solid rgba(123,160,196,0.3);border-radius:20px;padding:20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}.tc-label{font-size:12px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1.5px}.tc-val{font-size:32px;font-weight:900;color:#7BA0C4;margin-top:4px}.tc-sub{font-size:12px;color:rgba(255,255,255,0.3);margin-top:4px}.add-abo{background:rgba(123,160,196,0.08);border:1px solid rgba(123,160,196,0.2);border-radius:16px;padding:16px;margin-bottom:20px}.add-title{font-size:13px;font-weight:800;color:#7BA0C4;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}.inp{width:100%;padding:11px 14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:600;outline:none;margin-bottom:10px}.inp::placeholder{color:rgba(255,255,255,0.2)}.inp:focus{border-color:#7BA0C4}.irow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.irow .inp{margin-bottom:0;min-width:80px}.abtn{padding:11px 18px;background:#7BA0C4;border:none;border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}.stt{font-size:12px;font-weight:800;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px}.alist{display:flex;flex-direction:column;gap:10px}.aitem{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px}.aicon{width:44px;height:44px;background:rgba(123,160,196,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}.ainfo{flex:1}.atitle{font-size:15px;font-weight:800;color:#fff}.ameta{font-size:11px;color:rgba(255,255,255,0.35);margin-top:3px;font-weight:600}.acost{font-size:18px;font-weight:900;color:#7BA0C4}.adel{width:30px;height:30px;background:rgba(224,122,95,0.1);border:none;border-radius:8px;color:#E07A5F;cursor:pointer;font-size:14px;flex-shrink:0}.empty{text-align:center;padding:40px;color:rgba(255,255,255,0.3);font-size:14px}.bn{position:fixed;bottom:0;left:0;right:0;background:rgba(31,31,31,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.08);display:flex;padding:10px 0 14px;z-index:100}.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0}.nic{font-size:22px}.nil{font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.5px}.ni.active .nil{color:#7BA0C4}</style>
+<div class='pw'><div class='ph'><button class='back' id='bk'>←</button><div class='pt'>📺 Abonnements</div></div><div class='pc'><div class='tot-card'><div><div class='tc-label'>Total mensuel</div><div class='tc-sub'>tous abonnements</div></div><div class='tc-val' id='tot'>0 €</div></div><div class='add-abo'><div class='add-title'>➕ Nouvel abonnement</div><div class='irow'><input class='inp' id='an' placeholder='Nom (Netflix...)' style='flex:1'/><input class='inp' id='ai' placeholder='Emoji' style='width:70px;flex:none'/></div><div class='irow'><input class='inp' id='ac' type='number' placeholder='€/mois' style='flex:1'/><input class='inp' id='ad' type='date' style='flex:1'/><button class='abtn' id='badd'>Ajouter</button></div></div><div class='stt'>Mes abonnements</div><div class='alist' id='alist'><div class='empty'>Chargement...</div></div></div><div class='bn'><div class='ni' id='n0'><div class='nic'>🏠</div><div class='nil'>Accueil</div></div><div class='ni' id='n1'><div class='nic'>✅</div><div class='nil'>Tâches</div></div><div class='ni' id='n2'><div class='nic'>💰</div><div class='nil'>Finances</div></div><div class='ni active' id='n3'><div class='nic'>📺</div><div class='nil'>Abos</div></div><div class='ni' id='n4'><div class='nic'>🍽️</div><div class='nil'>Recettes</div></div></div></div>
+</div>
+
+<div id="page-recettes" class="page">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box}.pw{font-family:'Nunito',sans-serif;min-height:100vh;background:linear-gradient(135deg,#191919,#1F1F1F);padding-bottom:80px}.ph{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.07);padding:20px;display:flex;align-items:center;gap:14px}.back{width:38px;height:38px;background:rgba(255,255,255,0.08);border:none;border-radius:10px;color:#fff;font-size:18px;cursor:pointer}.pt{font-size:20px;font-weight:900;color:#fff}.pc{padding:20px}.sw{display:flex;gap:8px;margin-bottom:20px}.sinp{flex:1;padding:13px 16px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:14px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:600;outline:none}.sinp:focus{border-color:#E6B055}.sfb{padding:13px 16px;background:rgba(230,176,85,0.15);border:1px solid rgba(230,176,85,0.3);border-radius:14px;color:#E6B055;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer}.add-rec{background:rgba(230,176,85,0.07);border:1px solid rgba(230,176,85,0.2);border-radius:16px;padding:16px;margin-bottom:20px}.add-title{font-size:13px;font-weight:800;color:#E6B055;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}.inp{width:100%;padding:11px 14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:600;outline:none;margin-bottom:10px}.inp::placeholder{color:rgba(255,255,255,0.2)}.inp:focus{border-color:#E6B055}.irow{display:flex;gap:8px}.irow .inp{margin-bottom:0}.abtn{padding:11px 18px;background:linear-gradient(135deg,#E6B055,#D4944A);border:none;border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}.stt{font-size:12px;font-weight:800;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px}.rlist{display:flex;flex-direction:column;gap:12px}.ritem{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:flex-start}.ricon{width:50px;height:50px;background:rgba(230,176,85,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}.rinfo{flex:1}.rtitle{font-size:15px;font-weight:800;color:#fff}.rmeta{font-size:11px;color:rgba(255,255,255,0.35);margin-top:3px;font-weight:600}.rings{font-size:12px;color:rgba(255,255,255,0.4);margin-top:6px;line-height:1.5}.ract{display:flex;gap:6px;flex-direction:column;align-items:flex-end}.rtime{font-size:18px;font-weight:900;color:#E6B055}.rfav{width:32px;height:32px;background:rgba(230,176,85,0.1);border:none;border-radius:8px;cursor:pointer;font-size:16px}.rfav.on{background:rgba(230,176,85,0.3)}.rdel{width:32px;height:32px;background:rgba(224,122,95,0.1);border:none;border-radius:8px;color:#E07A5F;cursor:pointer;font-size:14px}.empty{text-align:center;padding:40px;color:rgba(255,255,255,0.3);font-size:14px}.bn{position:fixed;bottom:0;left:0;right:0;background:rgba(31,31,31,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.08);display:flex;padding:10px 0 14px;z-index:100}.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0}.nic{font-size:22px}.nil{font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.5px}.ni.active .nil{color:#E6B055}</style>
+<div class='pw'><div class='ph'><button class='back' id='bk'>←</button><div class='pt'>🍽️ Recettes</div></div><div class='pc'><div class='sw'><input class='sinp' id='si' placeholder='Rechercher par ingrédient...'/><button class='sfb' id='sb'>🔍</button></div><div class='add-rec'><div class='add-title'>➕ Nouvelle recette</div><input class='inp' id='rt' placeholder='Nom de la recette...'/><input class='inp' id='ri' placeholder='Ingrédients (séparés par virgules)'/><div class='irow'><input class='inp' id='rtm' type='number' placeholder='Temps (min)' style='flex:1'/><input class='inp' id='rcat' placeholder='Catégorie' style='flex:1'/><button class='abtn' id='badd'>Ajouter</button></div></div><div class='stt'>Toutes les recettes</div><div class='rlist' id='rl'><div class='empty'>Chargement...</div></div></div><div class='bn'><div class='ni' id='n0'><div class='nic'>🏠</div><div class='nil'>Accueil</div></div><div class='ni' id='n1'><div class='nic'>✅</div><div class='nil'>Tâches</div></div><div class='ni' id='n2'><div class='nic'>💰</div><div class='nil'>Finances</div></div><div class='ni' id='n3'><div class='nic'>📺</div><div class='nil'>Abos</div></div><div class='ni active' id='n4'><div class='nic'>🍽️</div><div class='nil'>Recettes</div></div></div></div>
+</div>
+
+<div id="page-profil" class="page">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box}.pw{font-family:'Nunito',sans-serif;min-height:100vh;background:linear-gradient(135deg,#191919,#1F1F1F);padding-bottom:80px}.ph{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.07);padding:20px;display:flex;align-items:center;gap:14px}.back{width:38px;height:38px;background:rgba(255,255,255,0.08);border:none;border-radius:10px;color:#fff;font-size:18px;cursor:pointer}.pt{font-size:20px;font-weight:900;color:#fff}.pc{padding:20px}.av-sec{text-align:center;margin-bottom:28px}.big-av{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#E07A5F,#C4614A);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:#fff;margin:0 auto 12px;box-shadow:0 8px 24px rgba(224,122,95,0.4);cursor:pointer;overflow:hidden;position:relative}.big-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}.av-btns{display:flex;gap:8px;justify-content:center;margin-bottom:8px}.av-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);border:none;border-radius:10px;color:rgba(255,255,255,0.7);font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;padding:8px 14px;cursor:pointer}.av-btn.red{background:rgba(224,122,95,0.15);color:#E07A5F}.uname{font-size:22px;font-weight:900;color:#fff}.umember{font-size:13px;color:rgba(255,255,255,0.35);font-weight:600;margin-top:4px}.ep{display:none;background:rgba(255,255,255,0.07);border-radius:16px;padding:16px;margin-bottom:16px;text-align:center}.ep.open{display:block}.eg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}.eo{font-size:28px;cursor:pointer;padding:6px;border-radius:10px}.eo.sel{background:rgba(224,122,95,0.3)}.sec{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:16px;margin-bottom:16px}.sec-title{font-size:12px;font-weight:800;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}.inp{width:100%;padding:12px 14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:600;outline:none;margin-bottom:10px}.inp::placeholder{color:rgba(255,255,255,0.2)}.inp:focus{border-color:#E07A5F}.save-btn{width:100%;padding:13px;background:linear-gradient(135deg,#E07A5F,#C4614A);border:none;border-radius:12px;color:#fff;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px}.fh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.fcode{background:rgba(224,122,95,0.1);border:1px solid rgba(224,122,95,0.2);border-radius:10px;padding:8px 14px;font-size:18px;font-weight:900;color:#E07A5F;letter-spacing:3px}.fcopy{background:rgba(255,255,255,0.08);border:none;border-radius:8px;color:rgba(255,255,255,0.5);font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;padding:6px 10px;cursor:pointer}.ml{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.mi{display:flex;align-items:center;gap:12px;padding:10px 12px;background:rgba(255,255,255,0.04);border-radius:10px}.mav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7BA0C4,#5A839F);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;flex-shrink:0;overflow:hidden}.mav img{width:100%;height:100%;object-fit:cover;border-radius:50%}.minfo{flex:1}.mname{font-size:13px;font-weight:700;color:#fff}.mrole{font-size:11px;color:rgba(255,255,255,0.35);font-weight:600}.mbadge{padding:3px 8px;border-radius:6px;font-size:10px;font-weight:800;background:rgba(224,122,95,0.2);color:#E07A5F}.inv-row{display:flex;gap:8px}.inv-inp{flex:1;padding:11px 14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:700;letter-spacing:2px;outline:none}.inv-inp:focus{border-color:#7BA0C4}.inv-btn{padding:11px 16px;background:#7BA0C4;border:none;border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer}.leave-btn{width:100%;padding:12px;background:rgba(224,122,95,0.1);border:1px solid rgba(224,122,95,0.2);border-radius:10px;color:#E07A5F;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;margin-top:12px}.danger{background:rgba(224,122,95,0.05);border:1px solid rgba(224,122,95,0.15);border-radius:16px;padding:16px;margin-bottom:16px}.danger-title{font-size:12px;font-weight:800;color:#E07A5F;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:999;white-space:nowrap;font-family:'Nunito',sans-serif}.bn{position:fixed;bottom:0;left:0;right:0;background:rgba(31,31,31,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.08);display:flex;padding:10px 0 14px;z-index:100}.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0}.nic{font-size:22px}.nil{font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.5px}</style>
+<input type='file' id='file-input' accept='image/*' style='display:none'/><div class='toast' id='toast'></div><div class='pw'><div class='ph'><button class='back' id='bk'>←</button><div class='pt'>👤 Mon Profil</div></div><div class='pc'><div class='av-sec'><div class='big-av' id='bav'>?</div><div class='av-btns'><button class='av-btn' id='btn-photo'>📷 Photo</button><button class='av-btn' id='btn-emoji'>😀 Emoji</button><button class='av-btn red' id='btn-reset'>✕ Retirer</button></div><div class='uname' id='uname'>...</div><div class='umember' id='umember'>...</div></div><div class='ep' id='ep'><div style='font-size:12px;font-weight:800;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px'>Choisir un emoji</div><div class='eg' id='eg'></div><button style='padding:8px 16px;background:rgba(255,255,255,0.08);border:none;border-radius:8px;color:#fff;font-family:Nunito,sans-serif;font-size:12px;font-weight:700;cursor:pointer;' id='ep-close'>Fermer</button></div><div class='sec'><div class='sec-title'>📋 Mes informations</div><input class='inp' id='ipr' placeholder='Prénom'/><input class='inp' id='ino' placeholder='Nom'/><input class='inp' id='iem' type='email' placeholder='Email'/><input class='inp' id='ite' placeholder='Téléphone'/><input class='inp' id='ipa' type='password' placeholder='Nouveau mot de passe (vide = inchangé)'/><button class='save-btn' id='bsave'>💾 Sauvegarder</button></div><div class='sec'><div class='sec-title'>🏘️ Mon foyer</div><div class='fh'><div><div style='font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px'>Code du foyer</div><div class='fcode' id='fcode'>----</div></div><button class='fcopy' id='bcopy'>📋 Copier</button></div><div class='ml' id='mlist'></div><div style='font-size:12px;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px'>Inviter un membre</div><div class='inv-row'><input class='inv-inp' id='icode' placeholder='#XXXX' maxlength='5'/><button class='inv-btn' id='binv'>Inviter</button></div><div id='ist' style='font-size:12px;font-weight:700;margin-top:8px;'></div><button class='leave-btn' id='bleave'>🚪 Quitter le foyer</button></div><div class='danger'><div class='danger-title'>⚠️ Zone de danger</div><button class='leave-btn' id='bdel'>🗑️ Supprimer mon compte</button></div></div><div class='bn'><div class='ni' id='n0'><div class='nic'>🏠</div><div class='nil'>Accueil</div></div><div class='ni' id='n1'><div class='nic'>✅</div><div class='nil'>Tâches</div></div><div class='ni' id='n2'><div class='nic'>💰</div><div class='nil'>Finances</div></div><div class='ni' id='n3'><div class='nic'>📺</div><div class='nil'>Abos</div></div><div class='ni' id='n4'><div class='nic'>🍽️</div><div class='nil'>Recettes</div></div></div></div>
+</div>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+// ── ROUTER ───────────────────────────────────────────────────────────────────
+var currentPage = null;
+function nav(p) {
+  document.querySelectorAll('.page').forEach(function(el){ el.classList.remove('active'); });
+  var target = document.getElementById('page-' + p);
+  if (!target) target = document.getElementById('page-dashboard');
+  target.classList.add('active');
+  currentPage = p;
+  if (pageInits[p]) pageInits[p]();
+  window.scrollTo(0, 0);
+}
+
+// ── QWEBCHANNEL BRIDGE ───────────────────────────────────────────────────────
+var B = null;
+
+// Mappers: backend fields → frontend fields
+function mapTask(t) {
+  return { id: t.id, title: t.titre || '', assignee: t.assignee || '', date: t.date || '', status: t.status || (t.done ? 'done' : 'todo'), priority: t.priority || 'medium' };
+}
+function mapFinances(f) {
+  if (!f) return { cagnotte: 0, depenses: [] };
+  return { cagnotte: f.cagnotte || 0, depenses: f.depenses || [] };
+}
+function mapAbo(a) {
+  return { id: a.id, name: a.name || '', icon: a.category || '📺', cost: a.price || 0, nextDate: a.renewDate || '?' };
+}
+function mapRecipe(r) {
+  var ings = r.ingredients ? r.ingredients.split(',').map(function(x){ return x.trim(); }).filter(Boolean) : [];
+  return { id: r.id, title: r.name || '', category: r.category || 'Plat', time: r.prepTime || 30, ingredients: ings, favorite: r.favorite || false };
+}
+
+function api(url, d, cb) {
+  if (!B) { setTimeout(function(){ api(url, d, cb); }, 100); return; }
+
+  if (url === '/coloc/check-auth') {
+    B.currentUser(function(raw) {
+      var r = JSON.parse(raw);
+      cb(null, r.ok ? { ok: true, user: r.user } : { ok: false });
+    });
+  }
+  else if (url === '/coloc/login') {
+    B.login(d.identifier, d.password, function(raw) {
+      var r = JSON.parse(raw);
+      cb(null, r.ok ? { ok: true, user: r.user } : { ok: false, message: r.message });
+    });
+  }
+  else if (url === '/coloc/register') {
+    B.registerUser(d.prenom, d.nom, d.email, d.tel, d.password, d.foyer || '', function(raw) {
+      var r = JSON.parse(raw);
+      cb(null, r.ok ? { ok: true, member: r.user ? r.user.member : '' } : { ok: false, message: r.message });
+    });
+  }
+  else if (url === '/coloc/logout') {
+    B.logout();
+    cb(null, { ok: true });
+  }
+  else if (url === '/coloc/verify-foyer') {
+    B.verifyFoyer(d.code, function(raw) {
+      var r = JSON.parse(raw);
+      cb(null, r.ok ? { ok: true, foyerName: 'Foyer trouvé ✓' } : { ok: false });
+    });
+  }
+  else if (url === '/coloc/dashboard-data') {
+    var result = { tasks: [], finances: { cagnotte: 0, depenses: [] }, abonnements: [], recipes: [] };
+    var cnt = 0;
+    function check() { if (++cnt === 4) cb(null, { ok: true, tasks: result.tasks, finances: result.finances, abonnements: result.abonnements, recipes: result.recipes }); }
+    B.getTasks(function(raw) { var r = JSON.parse(raw); if (r.ok) result.tasks = (r.tasks || []).map(mapTask); check(); });
+    B.getFinances(function(raw) { var r = JSON.parse(raw); if (r.ok) result.finances = mapFinances(r.finances); check(); });
+    B.getAbonnements(function(raw) { var r = JSON.parse(raw); if (r.ok) result.abonnements = (r.abonnements || []).map(mapAbo); check(); });
+    B.getRecipes(function(raw) { var r = JSON.parse(raw); if (r.ok) result.recipes = (r.recipes || []).map(mapRecipe); check(); });
+  }
+  else if (url === '/coloc/tasks') {
+    if (d.action === 'get') {
+      B.getTasks(function(raw) { var r = JSON.parse(raw); cb(null, { ok: r.ok, tasks: (r.tasks || []).map(mapTask) }); });
+    } else if (d.action === 'add') {
+      var t = d.task;
+      B.addTask(t.title || '', t.assignee || '', t.date || '', t.priority || 'medium', function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, tasks: (r.tasks || []).map(mapTask) });
+      });
+    } else if (d.action === 'update') {
+      B.toggleTask(d.id, function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, tasks: (r.tasks || []).map(mapTask) });
+      });
+    } else if (d.action === 'delete') {
+      B.deleteTask(d.id, function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, tasks: (r.tasks || []).map(mapTask) });
+      });
+    }
+  }
+  else if (url === '/coloc/finances') {
+    if (d.action === 'get') {
+      B.getFinances(function(raw) { var r = JSON.parse(raw); cb(null, { ok: r.ok, finances: mapFinances(r.finances) }); });
+    } else if (d.action === 'add-cagnotte') {
+      B.addCagnotte(d.amount, function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, finances: mapFinances(r.finances) });
+      });
+    } else if (d.action === 'add-depense') {
+      var dep = d.depense;
+      B.addDepense(dep.label || '', dep.amount || 0, dep.category || '', dep.shared || false, function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, finances: mapFinances(r.finances) });
+      });
+    } else if (d.action === 'delete-depense') {
+      B.deleteDepense(d.id, function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, finances: mapFinances(r.finances) });
+      });
+    }
+  }
+  else if (url === '/coloc/abonnements') {
+    if (d.action === 'get') {
+      B.getAbonnements(function(raw) { var r = JSON.parse(raw); cb(null, { ok: r.ok, abonnements: (r.abonnements || []).map(mapAbo) }); });
+    } else if (d.action === 'add') {
+      var a = d.abonnement;
+      B.addAbonnement(a.name || '', a.cost || 0, a.icon || '', a.nextDate || '', function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, abonnements: (r.abonnements || []).map(mapAbo) });
+      });
+    } else if (d.action === 'delete') {
+      B.deleteAbonnement(d.id, function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, abonnements: (r.abonnements || []).map(mapAbo) });
+      });
+    }
+  }
+  else if (url === '/coloc/recipes') {
+    if (d.action === 'get') {
+      B.getRecipes(function(raw) { var r = JSON.parse(raw); cb(null, { ok: r.ok, recipes: (r.recipes || []).map(mapRecipe) }); });
+    } else if (d.action === 'add') {
+      var rec = d.recipe;
+      var ings = Array.isArray(rec.ingredients) ? rec.ingredients.join(', ') : (rec.ingredients || '');
+      B.addRecipe(rec.title || '', rec.category || '', rec.time || 30, rec.persons || 4, ings, rec.steps || '', function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, recipes: (r.recipes || []).map(mapRecipe) });
+      });
+    } else if (d.action === 'toggle-favorite') {
+      B.toggleFavorite(d.id, function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, recipes: (r.recipes || []).map(mapRecipe) });
+      });
+    } else if (d.action === 'delete') {
+      B.deleteRecipe(d.id, function(raw) {
+        var r = JSON.parse(raw); cb(null, { ok: r.ok, recipes: (r.recipes || []).map(mapRecipe) });
+      });
+    }
+  }
+  else if (url === '/coloc/update-profile') {
+    B.updateProfile(JSON.stringify(d), function(raw) {
+      var r = JSON.parse(raw); cb(null, { ok: r.ok });
+    });
+  }
+  else if (url === '/coloc/foyer-members') {
+    B.foyerMembers(function(raw) {
+      var r = JSON.parse(raw); cb(null, { ok: r.ok, members: r.members || [] });
+    });
+  }
+  else if (url === '/coloc/invite-member') {
+    B.inviteMember(d.code, function(raw) {
+      var r = JSON.parse(raw);
+      cb(null, r.ok ? { ok: true, name: 'Membre invité !' } : { ok: false, message: r.message || 'Introuvable' });
+    });
+  }
+  else if (url === '/coloc/leave-foyer') {
+    B.leaveFoyer(function(raw) {
+      var r = JSON.parse(raw); cb(null, { ok: r.ok });
+    });
+  }
+  else if (url === '/coloc/delete-account') {
+    B.deleteAccount(function(raw) {
+      var r = JSON.parse(raw); cb(null, { ok: r.ok });
+    });
+  }
+  else {
+    cb(null, { ok: false, message: 'Unknown endpoint' });
+  }
+}
+
+// ── PAGE INITS ────────────────────────────────────────────────────────────────
+var pageInits = {};
+
+// LOGIN
+pageInits['login'] = function() {
+  function se(id, m) { var e = document.querySelector('#page-login #' + id); if (!e) return; e.textContent = m; e.style.display = 'block'; }
+  function he(id) { var e = document.querySelector('#page-login #' + id); if (e) e.style.display = 'none'; }
+  function sb(id, l, t) { var b = document.querySelector('#page-login #' + id); if (!b) return; b.disabled = l; b.textContent = l ? '⏳ Chargement...' : t; }
+  var tl = document.querySelector('#page-login #tl'), tr_ = document.querySelector('#page-login #tr');
+  var pl = document.querySelector('#page-login #pl'), pr = document.querySelector('#page-login #pr');
+  if (!tl) return;
+  tl.onclick = function() { tl.classList.add('active'); tr_.classList.remove('active'); pl.classList.add('active'); pr.classList.remove('active'); };
+  tr_.onclick = function() { tr_.classList.add('active'); tl.classList.remove('active'); pr.classList.add('active'); pl.classList.remove('active'); };
+  document.querySelector('#page-login #bl').onclick = function() {
+    var id = document.querySelector('#page-login #lid').value.trim(), pass = document.querySelector('#page-login #lp').value;
+    he('le'); if (!id || !pass) { se('le', '⚠️ Remplis tous les champs.'); return; }
+    sb('bl', true, '');
+    api('/coloc/login', { identifier: id, password: pass }, function(err, res) {
+      sb('bl', false, 'Se connecter');
+      if (!res.ok) se('le', '❌ ' + (res.message || 'Identifiants incorrects.'));
+      else nav('dashboard');
+    });
+  };
+  document.querySelector('#page-login #br').onclick = function() {
+    var pr2 = document.querySelector('#page-login #rpr').value.trim(), no = document.querySelector('#page-login #rno').value.trim(),
+        em = document.querySelector('#page-login #rem').value.trim(), tel = document.querySelector('#page-login #rtel').value.trim(),
+        p = document.querySelector('#page-login #rp').value, p2 = document.querySelector('#page-login #rp2').value,
+        fo = document.querySelector('#page-login #rf').value.trim();
+    he('re');
+    if (!pr2 || !no || !em || !tel || !p) { se('re', '⚠️ Remplis tous les champs.'); return; }
+    if (!em.includes('@')) { se('re', '⚠️ Email invalide.'); return; }
+    if (p.length < 6) { se('re', '⚠️ Mot de passe trop court.'); return; }
+    if (p !== p2) { se('re', '❌ Mots de passe différents.'); return; }
+    sb('br', true, '');
+    api('/coloc/register', { prenom: pr2, nom: no, email: em, tel: tel, password: p, foyer: fo || null }, function(err, res) {
+      sb('br', false, 'Créer mon compte');
+      if (!res.ok) se('re', '❌ ' + (res.message || 'Erreur.'));
+      else {
+        document.querySelector('#page-login #pr').classList.remove('active');
+        document.querySelector('#page-login #suc').style.display = 'block';
+        document.querySelector('#page-login #nm').textContent = res.member || '----';
+      }
+    });
+  };
+  document.querySelector('#page-login #bvf').onclick = function() {
+    var c = document.querySelector('#page-login #rf').value.trim().toUpperCase(); if (!c) return;
+    document.querySelector('#page-login #fst').innerHTML = '<span style="color:#E6B055">⏳...</span>';
+    api('/coloc/verify-foyer', { code: c }, function(err, res) {
+      if (!res.ok) document.querySelector('#page-login #fst').innerHTML = '<span style="color:#E07A5F">❌ Aucun foyer</span>';
+      else document.querySelector('#page-login #fst').innerHTML = '<span style="color:#81B29A">✅ ' + res.foyerName + '</span>';
+    });
+  };
+  document.querySelector('#page-login #bgd').onclick = function() { nav('dashboard'); };
+};
+
+// DASHBOARD
+pageInits['dashboard'] = function() {
+  var scope = document.getElementById('page-dashboard');
+  if (!scope) return;
+  function q(sel) { return scope.querySelector(sel); }
+  api('/coloc/check-auth', {}, function(err, res) {
+    if (!res.ok) { nav('login'); return; }
+    var u = res.user;
+    q('#un').textContent = (u.prenom || '') + ' ' + (u.nom || '');
+    var av = q('#uav');
+    if (u.avatar && u.avatar.startsWith('data:image')) av.innerHTML = '<img src="' + u.avatar + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+    else av.innerHTML = u.avatar || (u.prenom ? u.prenom[0].toUpperCase() : '?');
+  });
+  api('/coloc/dashboard-data', {}, function(err, res) {
+    if (!res) return;
+    var tasks = res.tasks || [], done = tasks.filter(function(t) { return t.status === 'done'; }).length, total = tasks.length;
+    q('#tv').textContent = done + '/' + total;
+    q('#tb').style.width = (total > 0 ? Math.round(done / total * 100) : 0) + '%';
+    var cag = res.finances ? res.finances.cagnotte : 0;
+    q('#fv').textContent = (cag || 0).toLocaleString('fr-FR') + ' €';
+    var abos = res.abonnements || [];
+    q('#av').textContent = abos.length;
+    q('#as').textContent = abos.length <= 1 ? 'abonnement actif' : 'abonnements actifs';
+    q('#rv').textContent = (res.recipes || []).length;
+    var acl = q('#acl'), acts = [];
+    tasks.slice(-3).reverse().forEach(function(t) { acts.push({ dot: 'ag', title: t.title, sub: 'Tâche · ' + (t.assignee || '?') }); });
+    if (res.finances && res.finances.depenses) res.finances.depenses.slice(-2).reverse().forEach(function(d) { acts.push({ dot: 'ar', title: d.label, sub: d.amount + ' € · ' + d.paidBy }); });
+    abos.slice(0, 2).forEach(function(a) { acts.push({ dot: 'ab', title: a.name, sub: (a.cost || 0) + ' €/mois' }); });
+    if (acts.length === 0) { acl.innerHTML = '<div style="color:rgba(255,255,255,0.3);font-size:13px;text-align:center;padding:20px">Aucune activité</div>'; return; }
+    acl.innerHTML = '';
+    acts.slice(0, 5).forEach(function(a) {
+      var el = document.createElement('div'); el.className = 'ai';
+      el.innerHTML = '<div class="ad ' + a.dot + '"></div><div style="flex:1"><div class="ait">' + a.title + '</div><div class="ais">' + a.sub + '</div></div><div style="color:rgba(255,255,255,0.2);font-size:18px">›</div>';
+      acl.appendChild(el);
+    });
+  });
+  q('#uav').onclick = function() { nav('profil'); };
+  q('#blg').onclick = function() { api('/coloc/logout', {}, function() { nav('login'); }); };
+  q('#cct').onclick = function() { nav('taches'); };
+  q('#ccf').onclick = function() { nav('finances'); };
+  q('#cca').onclick = function() { nav('abonnements'); };
+  q('#ccr').onclick = function() { nav('recettes'); };
+  setupNav(scope, 'dashboard');
+};
+
+// TACHES
+pageInits['taches'] = function() {
+  var scope = document.getElementById('page-taches'), cf = 'all', tasks = [];
+  if (!scope) return;
+  function q(sel) { return scope.querySelector(sel); }
+  api('/coloc/check-auth', {}, function(err, res) { if (!res.ok) nav('login'); });
+  function render(ts) {
+    tasks = ts;
+    var done = ts.filter(function(t) { return t.status === 'done'; }).length;
+    q('#pv').textContent = done + '/' + ts.length;
+    q('#pf').style.width = (ts.length > 0 ? Math.round(done / ts.length * 100) : 0) + '%';
+    var filtered = cf === 'all' ? ts : ts.filter(function(t) { return t.status === cf; });
+    var tl = q('#tl');
+    if (filtered.length === 0) { tl.innerHTML = '<div class="empty">Aucune tâche ici 👍</div>'; return; }
+    tl.innerHTML = '';
+    var statusLabel = { todo: 'À faire', inprogress: 'En cours', done: 'Fait' };
+    var statusIcon  = { todo: '', inprogress: '…', done: '✓' };
+    filtered.forEach(function(t) {
+      var el = document.createElement('div');
+      el.className = 'titem' + (t.status === 'done' ? ' done' : '');
+      var cc = 'tchk' + (t.status === 'done' ? ' ck-done' : t.status === 'inprogress' ? ' ck-ip' : '');
+      el.innerHTML = '<div class="' + cc + '" data-id="' + t.id + '">' + statusIcon[t.status] + '</div><div class="tinfo"><div class="ttitle">' + t.title + '</div><div class="tmeta">' + (t.assignee || 'Non assigné') + (t.date ? ' · ' + t.date : '') + '</div></div><span class="tbadge b-' + t.status + '">' + (statusLabel[t.status] || t.status) + '</span><button class="tdel" data-id="' + t.id + '">🗑</button>';
+      tl.appendChild(el);
+    });
+    tl.querySelectorAll('.tchk').forEach(function(c) {
+      c.onclick = function() {
+        api('/coloc/tasks', { action: 'update', id: Number(c.dataset.id), updates: {} }, function(err, res) { if (res.ok) render(res.tasks); });
+      };
+    });
+    tl.querySelectorAll('.tdel').forEach(function(d) {
+      d.onclick = function() { api('/coloc/tasks', { action: 'delete', id: Number(d.dataset.id) }, function(err, res) { if (res.ok) render(res.tasks); }); };
+    });
+  }
+  api('/coloc/tasks', { action: 'get' }, function(err, res) { if (res.ok) render(res.tasks); });
+  q('#badd').onclick = function() {
+    var title = q('#nt').value.trim(); if (!title) return;
+    api('/coloc/tasks', { action: 'add', task: { title: title, assignee: q('#na').value.trim() || 'Moi', date: q('#nd').value || '', priority: 'medium' } }, function(err, res) {
+      if (res.ok) { q('#nt').value = ''; q('#na').value = ''; q('#nd').value = ''; render(res.tasks); }
+    });
+  };
+  scope.querySelectorAll('.fbtn').forEach(function(b) {
+    b.onclick = function() { scope.querySelectorAll('.fbtn').forEach(function(x) { x.classList.remove('active'); }); b.classList.add('active'); cf = b.dataset.f; render(tasks); };
+  });
+  q('#bk').onclick = function() { nav('dashboard'); };
+  setupNav(scope, 'taches');
+};
+
+// FINANCES
+pageInits['finances'] = function() {
+  var scope = document.getElementById('page-finances'), dt = 'perso';
+  if (!scope) return;
+  function q(sel) { return scope.querySelector(sel); }
+  function toast(m, ok) { var t = q('#toast'); t.textContent = (ok === false ? '❌ ' : '✅ ') + m; t.style.background = ok === false ? 'rgba(224,122,95,0.95)' : 'rgba(129,178,154,0.95)'; t.style.color = '#fff'; t.style.display = 'block'; setTimeout(function() { t.style.display = 'none'; }, 2500); }
+  api('/coloc/check-auth', {}, function(err, res) { if (!res.ok) nav('login'); });
+  function render(f) {
+    var cag = f.cagnotte || 0;
+    q('#cv').textContent = cag.toLocaleString('fr-FR') + ' €';
+    var deps = f.depenses || [], tot = deps.reduce(function(s, d) { return s + (d.amount || 0); }, 0);
+    q('#stot').textContent = tot.toLocaleString('fr-FR') + ' €';
+    q('#snb').textContent = deps.length;
+    q('#savg').textContent = (deps.length > 0 ? (tot / deps.length).toFixed(0) : 0) + ' €';
+    var bl = q('#blist'), bm = {};
+    deps.forEach(function(d) { if (!d.paidBy) return; if (!bm[d.paidBy]) bm[d.paidBy] = 0; bm[d.paidBy] += d.amount || 0; });
+    var ks = Object.keys(bm);
+    if (ks.length === 0) { bl.innerHTML = '<div style="color:rgba(255,255,255,0.3);font-size:13px;text-align:center;padding:10px">Aucune dépense</div>'; }
+    else { var tp = ks.reduce(function(s, k) { return s + bm[k]; }, 0), av2 = tp / ks.length; bl.innerHTML = ''; ks.forEach(function(k) { var diff = bm[k] - av2; var el = document.createElement('div'); el.className = 'bal-item'; el.innerHTML = '<div class="bal-name">' + k + '</div><div class="bal-amt ' + (diff >= 0 ? 'bp' : 'bn2') + '">' + (diff >= 0 ? '+' : '') + diff.toFixed(2) + ' €</div>'; bl.appendChild(el); }); }
+    var dl = q('#dlist');
+    if (deps.length === 0) { dl.innerHTML = '<div class="empty">Aucune dépense</div>'; return; }
+    dl.innerHTML = '';
+    deps.slice().reverse().forEach(function(d) {
+      var el = document.createElement('div'); el.className = 'ditem';
+      el.innerHTML = '<div class="dinfo"><div class="dtitle">' + d.label + '</div><div class="dmeta">' + (d.paidBy || '') + ' · ' + (d.date || '') + '</div>' + (d.shared ? '<span class="dsp">👥 Partagée</span>' : '') + '</div><div class="damt">-' + d.amount + ' €</div><button class="ddel" data-id="' + d.id + '">🗑</button>';
+      dl.appendChild(el);
+    });
+    dl.querySelectorAll('.ddel').forEach(function(b) { b.onclick = function() { api('/coloc/finances', { action: 'delete-depense', id: Number(b.dataset.id) }, function(err, res) { if (res.ok) { toast('Dépense supprimée', true); render(res.finances); } }); }; });
+  }
+  api('/coloc/finances', { action: 'get' }, function(err, res) { if (res.ok) render(res.finances); });
+  q('#btog').onclick = function() { q('#crow').classList.toggle('open'); };
+  q('#cadd').onclick = function() { var v = parseFloat(q('#ci').value); if (isNaN(v) || v <= 0) return; api('/coloc/finances', { action: 'add-cagnotte', amount: v }, function(err, res) { if (res.ok) { toast('+' + v + ' € ajoutés', true); q('#ci').value = ''; q('#crow').classList.remove('open'); render(res.finances); } }); };
+  q('#csub').onclick = function() { var v = parseFloat(q('#ci').value); if (isNaN(v) || v <= 0) return; api('/coloc/finances', { action: 'add-cagnotte', amount: -v }, function(err, res) { if (res.ok) { toast('-' + v + ' € retirés', true); q('#ci').value = ''; q('#crow').classList.remove('open'); render(res.finances); } }); };
+  q('#sp').onclick = function() { dt = 'perso'; q('#sp').classList.add('on'); q('#ss').classList.remove('on'); };
+  q('#ss').onclick = function() { dt = 'shared'; q('#ss').classList.add('on'); q('#sp').classList.remove('on'); };
+  q('#badd').onclick = function() {
+    var l = q('#dl').value.trim(), a = parseFloat(q('#da').value), p = q('#dp').value.trim();
+    if (!l || isNaN(a) || a <= 0 || !p) { toast('Remplis tous les champs', false); return; }
+    api('/coloc/finances', { action: 'add-depense', depense: { label: l, amount: a, paidBy: p, shared: dt === 'shared', category: '' } }, function(err, res) {
+      if (res.ok) { toast(dt === 'shared' ? '-' + a + ' € déduits de la cagnotte' : 'Dépense ajoutée', true); q('#dl').value = ''; q('#da').value = ''; q('#dp').value = ''; render(res.finances); }
+    });
+  };
+  q('#bk').onclick = function() { nav('dashboard'); };
+  setupNav(scope, 'finances');
+};
+
+// ABONNEMENTS
+pageInits['abonnements'] = function() {
+  var scope = document.getElementById('page-abonnements');
+  if (!scope) return;
+  function q(sel) { return scope.querySelector(sel); }
+  api('/coloc/check-auth', {}, function(err, res) { if (!res.ok) nav('login'); });
+  function render(abos) {
+    var total = abos.reduce(function(s, a) { return s + (parseFloat(a.cost) || 0); }, 0);
+    q('#tot').textContent = total.toFixed(2) + ' €';
+    var al = q('#alist');
+    if (abos.length === 0) { al.innerHTML = '<div class="empty">Aucun abonnement</div>'; return; }
+    al.innerHTML = '';
+    abos.forEach(function(a) {
+      var el = document.createElement('div'); el.className = 'aitem';
+      el.innerHTML = '<div class="aicon">' + (a.icon || '📺') + '</div><div class="ainfo"><div class="atitle">' + a.name + '</div><div class="ameta">Prochain prélèvement : ' + (a.nextDate || '?') + '</div></div><div class="acost">' + (a.cost || 0) + ' €</div><button class="adel" data-id="' + a.id + '">🗑</button>';
+      al.appendChild(el);
+    });
+    al.querySelectorAll('.adel').forEach(function(b) { b.onclick = function() { api('/coloc/abonnements', { action: 'delete', id: Number(b.dataset.id) }, function(err, res) { if (res.ok) render(res.abonnements); }); }; });
+  }
+  api('/coloc/abonnements', { action: 'get' }, function(err, res) { if (res.ok) render(res.abonnements); });
+  q('#badd').onclick = function() {
+    var n = q('#an').value.trim(), i = q('#ai').value.trim() || '📺', c = parseFloat(q('#ac').value), d = q('#ad').value;
+    if (!n || isNaN(c)) return;
+    api('/coloc/abonnements', { action: 'add', abonnement: { name: n, icon: i, cost: c, nextDate: d || '?' } }, function(err, res) {
+      if (res.ok) { q('#an').value = ''; q('#ai').value = ''; q('#ac').value = ''; q('#ad').value = ''; render(res.abonnements); }
+    });
+  };
+  q('#bk').onclick = function() { nav('dashboard'); };
+  setupNav(scope, 'abonnements');
+};
+
+// RECETTES
+pageInits['recettes'] = function() {
+  var scope = document.getElementById('page-recettes'), allR = [];
+  if (!scope) return;
+  function q(sel) { return scope.querySelector(sel); }
+  api('/coloc/check-auth', {}, function(err, res) { if (!res.ok) nav('login'); });
+  var cats = { Plat: '🍽️', 'Entrée': '🥗', Dessert: '🍰', 'Petit-déj': '☕', Autre: '🍳' };
+  function render(recipes) {
+    allR = recipes;
+    var rl = q('#rl');
+    if (recipes.length === 0) { rl.innerHTML = '<div class="empty">Aucune recette. Ajoutez-en une ! 👨‍🍳</div>'; return; }
+    rl.innerHTML = '';
+    recipes.forEach(function(r) {
+      var el = document.createElement('div'); el.className = 'ritem';
+      var icon = cats[r.category] || '🍳';
+      var ings = Array.isArray(r.ingredients) ? r.ingredients.join(', ') : r.ingredients || '';
+      el.innerHTML = '<div class="ricon">' + icon + '</div><div class="rinfo"><div class="rtitle">' + r.title + '</div><div class="rmeta">' + (r.category || 'Plat') + (r.time ? ' · ⏱ ' + r.time + ' min' : '') + '</div><div class="rings">' + ings + '</div></div><div class="ract"><div class="rtime">' + (r.time || '?') + '<span style="font-size:10px;font-weight:600;color:rgba(255,255,255,0.3)"> min</span></div><button class="rfav' + (r.favorite ? ' on' : '') + '" data-id="' + r.id + '">' + (r.favorite ? '❤️' : '🤍') + '</button><button class="rdel" data-id="' + r.id + '">🗑</button></div>';
+      rl.appendChild(el);
+    });
+    rl.querySelectorAll('.rfav').forEach(function(b) { b.onclick = function() { api('/coloc/recipes', { action: 'toggle-favorite', id: Number(b.dataset.id) }, function(err, res) { if (res.ok) render(res.recipes); }); }; });
+    rl.querySelectorAll('.rdel').forEach(function(b) { b.onclick = function() { api('/coloc/recipes', { action: 'delete', id: Number(b.dataset.id) }, function(err, res) { if (res.ok) render(res.recipes); }); }; });
+  }
+  api('/coloc/recipes', { action: 'get' }, function(err, res) { if (res.ok) render(res.recipes); });
+  q('#badd').onclick = function() {
+    var t = q('#rt').value.trim(), i = q('#ri').value.trim(), tm = parseInt(q('#rtm').value), c = q('#rcat').value.trim() || 'Plat';
+    if (!t) return;
+    var ings = i ? i.split(',').map(function(x) { return x.trim(); }).filter(Boolean) : [];
+    api('/coloc/recipes', { action: 'add', recipe: { title: t, ingredients: ings, time: isNaN(tm) ? 30 : tm, category: c } }, function(err, res) {
+      if (res.ok) { q('#rt').value = ''; q('#ri').value = ''; q('#rtm').value = ''; q('#rcat').value = ''; render(res.recipes); }
+    });
+  };
+  q('#sb').onclick = function() {
+    var qv = q('#si').value.trim().toLowerCase();
+    if (!qv) { render(allR); return; }
+    var f = allR.filter(function(r) { var ings = Array.isArray(r.ingredients) ? r.ingredients : []; return r.title.toLowerCase().includes(qv) || ings.some(function(x) { return x.toLowerCase().includes(qv); }); });
+    render(f);
+  };
+  q('#bk').onclick = function() { nav('dashboard'); };
+  setupNav(scope, 'recettes');
+};
+
+// PROFIL
+pageInits['profil'] = function() {
+  var scope = document.getElementById('page-profil'), user = null;
+  if (!scope) return;
+  function q(sel) { return scope.querySelector(sel); }
+  var EMOJIS = ['😀','😎','🤩','🥳','😴','🤔','👑','🦁','🐯','🦊','🐼','🐸','🌟','🔥','❄️','🎮','🎸','⚽','🍕','🌈'];
+  function toast(m, ok) { var t = q('#toast'); t.textContent = (ok === false ? '❌ ' : '✅ ') + m; t.style.background = ok === false ? 'rgba(224,122,95,0.95)' : 'rgba(129,178,154,0.95)'; t.style.color = '#fff'; t.style.display = 'block'; setTimeout(function() { t.style.display = 'none'; }, 2500); }
+  function setAvatar(value) { var av = q('#bav'); if (!value) { av.innerHTML = user && user.prenom ? user.prenom[0].toUpperCase() : '?'; return; } if (value.startsWith('data:image')) av.innerHTML = '<img src="' + value + '" />'; else av.innerHTML = value; }
+  var eg = q('#eg'); eg.innerHTML = '';
+  EMOJIS.forEach(function(e) {
+    var el = document.createElement('span'); el.className = 'eo'; el.textContent = e;
+    el.onclick = function() { scope.querySelectorAll('.eo').forEach(function(x) { x.classList.remove('sel'); }); el.classList.add('sel'); setAvatar(e); q('#ep').classList.remove('open'); api('/coloc/update-profile', { avatar: e }, function() { toast('Avatar mis à jour', true); }); };
+    eg.appendChild(el);
+  });
+  q('#btn-photo').onclick = function() { q('#file-input').click(); };
+  q('#file-input').onchange = function(e) {
+    var file = e.target.files[0]; if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { toast('Image trop lourde (max 2Mo)', false); return; }
+    var reader = new FileReader();
+    reader.onload = function(ev) { var b64 = ev.target.result; setAvatar(b64); api('/coloc/update-profile', { avatar: b64 }, function(err, res) { if (res && res.ok) toast('Photo mise à jour !', true); else toast('Erreur sauvegarde', false); }); };
+    reader.readAsDataURL(file); e.target.value = '';
+  };
+  q('#btn-emoji').onclick = function() { q('#ep').classList.toggle('open'); };
+  q('#ep-close').onclick = function() { q('#ep').classList.remove('open'); };
+  q('#btn-reset').onclick = function() { setAvatar(null); api('/coloc/update-profile', { avatar: '' }, function() { toast('Avatar supprimé', true); }); };
+  api('/coloc/check-auth', {}, function(err, res) {
+    if (!res.ok) { nav('login'); return; }
+    user = res.user; if (!user) return;
+    setAvatar(user.avatar || null);
+    q('#uname').textContent = (user.prenom || '') + ' ' + (user.nom || '');
+    q('#umember').textContent = 'N° membre : ' + (user.member || '?');
+    q('#ipr').value = user.prenom || ''; q('#ino').value = user.nom || '';
+    q('#iem').value = user.email || ''; q('#ite').value = user.tel || '';
+    q('#fcode').textContent = user.foyer || user.member || '?';
+    loadMembers();
+  });
+  function loadMembers() {
+    api('/coloc/foyer-members', {}, function(err, res) {
+      if (!res.ok) return;
+      var ml = q('#mlist'); ml.innerHTML = '';
+      (res.members || []).forEach(function(m) {
+        var isMe = user && m.email === user.email;
+        var el = document.createElement('div'); el.className = 'mi';
+        var avc = m.avatar && m.avatar.startsWith('data:image') ? '<img src="' + m.avatar + '" />' : (m.avatar || (m.prenom ? m.prenom[0].toUpperCase() : '?'));
+        el.innerHTML = '<div class="mav">' + avc + '</div><div class="minfo"><div class="mname">' + (m.prenom || '') + ' ' + (m.nom || '') + (isMe ? ' (moi)' : '') + '</div><div class="mrole">' + (m.member || '') + '</div></div>' + (isMe ? '<span class="mbadge">Vous</span>' : '');
+        ml.appendChild(el);
+      });
+    });
+  }
+  q('#bsave').onclick = function() {
+    var d2 = { prenom: q('#ipr').value.trim(), nom: q('#ino').value.trim(), email: q('#iem').value.trim(), tel: q('#ite').value.trim() };
+    var np = q('#ipa').value; if (np) d2.password = np;
+    api('/coloc/update-profile', d2, function(err, res) { if (res && res.ok) { toast('Profil mis à jour !', true); q('#ipa').value = ''; } else toast('Erreur', false); });
+  };
+  q('#bcopy').onclick = function() { var code = q('#fcode').textContent; navigator.clipboard && navigator.clipboard.writeText(code).then(function() { toast('Code copié : ' + code, true); }); };
+  q('#binv').onclick = function() {
+    var code = q('#icode').value.trim().toUpperCase(); if (!code) return;
+    q('#ist').innerHTML = '<span style="color:#E6B055">⏳...</span>';
+    api('/coloc/invite-member', { code: code }, function(err, res) {
+      if (res.ok) { q('#ist').innerHTML = '<span style="color:#81B29A">✅ ' + res.name + '</span>'; q('#icode').value = ''; loadMembers(); }
+      else q('#ist').innerHTML = '<span style="color:#E07A5F">❌ ' + (res.message || 'Introuvable') + '</span>';
+    });
+  };
+  q('#bleave').onclick = function() { if (!confirm('Quitter le foyer ?')) return; api('/coloc/leave-foyer', {}, function(err, res) { if (res.ok) { toast('Foyer quitté', true); setTimeout(function() { nav('dashboard'); }, 1000); } }); };
+  q('#bdel').onclick = function() { if (!confirm('Supprimer définitivement votre compte ?')) return; api('/coloc/delete-account', {}, function(err, res) { if (res.ok) nav('login'); }); };
+  q('#bk').onclick = function() { nav('dashboard'); };
+  setupNav(scope, 'profil');
+};
+
+// ── NAV BAR SETUP ────────────────────────────────────────────────────────────
+function setupNav(scope, activePage) {
+  var navMap = { n0: 'dashboard', n1: 'taches', n2: 'finances', n3: 'abonnements', n4: 'recettes' };
+  Object.keys(navMap).forEach(function(id) {
+    var el = scope.querySelector('#' + id);
+    if (el) { el.className = 'ni' + (navMap[id] === activePage ? ' active' : ''); el.onclick = function() { nav(navMap[id]); }; }
+  });
+}
+
+// ── BOOT via QWebChannel ─────────────────────────────────────────────────────
+new QWebChannel(qt.webChannelTransport, function(ch) {
+  B = ch.objects.backend;
+  B.dataChanged.connect(function() {
+    if (currentPage && pageInits[currentPage]) pageInits[currentPage]();
+  });
+  B.currentUser(function(raw) {
+    var r = JSON.parse(raw);
+    if (r.ok) nav('dashboard');
+    else nav('login');
+  });
+});
+</script>
+</body>
+</html>

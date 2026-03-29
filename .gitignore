@@ -1,0 +1,9 @@
+.o
+.a
+.so
+*.pro.user*
+.qmake.stash
+build/
+Desktop-Debug/
+scratch/
+backdate_commits.py

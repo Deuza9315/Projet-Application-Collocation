@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Toit -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,26 L27,52 L36,52 L36,52 L72,52 L81,52 Z"/>
+    <!-- Murs -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,52 L36,80 L72,80 L72,52 Z"/>
+    <!-- Cheminée -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,32 L65,46 L71,42 L71,32 Z"/>
+    <!-- Porte -->
+    <path
+        android:fillColor="#C4614A"
+        android:pathData="M49,80 L49,61 L59,61 L59,80 Z"/>
+    <!-- Poignée porte -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56,72 A1.5,1.5 0 1,1 56,69 A1.5,1.5 0 1,1 56,72 Z"/>
+    <!-- Fenêtre gauche -->
+    <path
+        android:fillColor="#C4614A"
+        android:pathData="M39,56 L39,65 L47,65 L47,56 Z"/>
+    <!-- Croisillon fenêtre gauche -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeColor="#FFFFFF"
+        android:pathData="M43,56 L43,65 M39,60.5 L47,60.5"/>
+    <!-- Fenêtre droite -->
+    <path
+        android:fillColor="#C4614A"
+        android:pathData="M61,56 L61,65 L69,65 L69,56 Z"/>
+    <!-- Croisillon fenêtre droite -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeColor="#FFFFFF"
+        android:pathData="M65,56 L65,65 M61,60.5 L69,60.5"/>
+</vector>
